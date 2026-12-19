@@ -33,7 +33,8 @@ failure. An unauthenticated HTTP request returned 470, not a local REST API.
 
 | Characteristic | Wire meaning | Lite observation |
 | --- | --- | --- |
-| Current Temperature (`0x11`) | Celsius | Readable; no humidity characteristic |
+| Current Temperature (`0x11`) | Celsius | Readable |
+| Current Relative Humidity (`0x10`) | Float percent, read-only | Absent on the Lite. One owner reads it on six `BB-V1-1` (firmware `3.17.5`) and one In-Floor (firmware `3.17.7`), as HomeKit reports the versions; which service carries it was not recorded. Detect per accessory |
 | Target Temperature (`0x35`) | Celsius | Writable, 5–30 °C, advertised step 0.5 °C |
 | Current Heating/Cooling State (`0x0F`) | 0 idle, 1 heating, 2 cooling | Local action state; distinct from interval cloud duty |
 | Target Heating/Cooling State (`0x33`) | 0 off, 1 heat, 2 cool, 3 auto | Lite advertises off/heat only |

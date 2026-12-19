@@ -51,6 +51,7 @@ instead:
 | `TARGET_MODE` | Target Heating/Cooling State: 0 = off, 1 = heat, 2 = cool, 3 = auto |
 | `DISPLAY_UNIT` | Temperature Display Units: 0 = `"C"`, 1 = `"F"` |
 | `AMBIENT_LIGHT` | Current Ambient Light Level in the Light Sensor service; read-only float lux |
+| `CURRENT_HUMIDITY` | Current Relative Humidity in the Thermostat or a Humidity Sensor service; read-only float percent |
 
 `AMBIENT_LIGHT` is in `supported_fields` only when the accessory database
 advertises the Light Sensor service, so support is detected per accessory,
@@ -58,6 +59,9 @@ never by model; the [characteristic table](../protocol/homekit.md#characteristic
 records which models have reported one. A failed light read is reported in
 `failed_fields` but never fails a thermostat read, and writes to it are
 rejected. Neither cloud API reports light level.
+
+`CURRENT_HUMIDITY` works the same way: it is in `supported_fields` only when the
+accessory advertises the characteristic, and a failed read is not essential.
 
 `ESSENTIAL_FIELDS` is the set a thermostat needs: `CURRENT_TEMPERATURE`,
 `TARGET_TEMPERATURE`, `CURRENT_ACTION` and `TARGET_MODE`. `device.ready` is
@@ -121,7 +125,7 @@ changes the target, where `rules = SetpointRules(homekit_range=device.temperatur
 (see [Setpoint rules](cloud.md#setpoint-rules)). `TARGET_TEMPERATURE` accepts
 only a `Setpoint` and writes its `.celsius`; a plain number raises `TypeError`
 before anything is sent, and the cache and events carry the float.
-`CURRENT_TEMPERATURE` and `AMBIENT_LIGHT` are read-only.
+`CURRENT_TEMPERATURE`, `AMBIENT_LIGHT` and `CURRENT_HUMIDITY` are read-only.
 Writes reject unsupported fields and invalid mode/unit encodings, inspect
 per-characteristic failure statuses, and update the cache and listeners when
 accepted. They do not perform an independent readback. Rounding and range

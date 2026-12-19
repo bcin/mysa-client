@@ -58,6 +58,7 @@ _TARGET_STATE = CharacteristicsTypes.HEATING_COOLING_TARGET
 _DISPLAY_UNITS = CharacteristicsTypes.TEMPERATURE_UNITS
 _IDENTIFY = CharacteristicsTypes.IDENTIFY
 _AMBIENT_LIGHT = CharacteristicsTypes.LIGHT_LEVEL_CURRENT
+_CURRENT_HUMIDITY = CharacteristicsTypes.RELATIVE_HUMIDITY_CURRENT
 
 # Semantic fields by the service that carries them. A field is mapped only
 # when the accessory's database advertises that service and characteristic.
@@ -68,6 +69,10 @@ _SERVICE_FIELDS: dict[str, dict[str, Field]] = {
         _CURRENT_STATE: Field.CURRENT_ACTION,
         _TARGET_STATE: Field.TARGET_MODE,
         _DISPLAY_UNITS: Field.DISPLAY_UNIT,
+        _CURRENT_HUMIDITY: Field.CURRENT_HUMIDITY,
+    },
+    ServicesTypes.HUMIDITY_SENSOR: {
+        _CURRENT_HUMIDITY: Field.CURRENT_HUMIDITY,
     },
     ServicesTypes.LIGHT_SENSOR: {
         _AMBIENT_LIGHT: Field.AMBIENT_LIGHT,
@@ -75,7 +80,9 @@ _SERVICE_FIELDS: dict[str, dict[str, Field]] = {
 }
 # Measured values. The current temperature is read-only in HAP and is not a
 # normalised setpoint, so it never reaches the thermostat as a write.
-_READ_ONLY_FIELDS = frozenset({Field.CURRENT_TEMPERATURE, Field.AMBIENT_LIGHT})
+_READ_ONLY_FIELDS = frozenset(
+    {Field.CURRENT_TEMPERATURE, Field.AMBIENT_LIGHT, Field.CURRENT_HUMIDITY}
+)
 _INFO_CHAR_FIELDS = {
     CharacteristicsTypes.NAME: "name",
     CharacteristicsTypes.MODEL: "model",
@@ -161,7 +168,7 @@ def _decode(field: Field, value: Any) -> Any:
         if value == 1:
             return "F"
         return None
-    if field == Field.AMBIENT_LIGHT:
+    if field in (Field.AMBIENT_LIGHT, Field.CURRENT_HUMIDITY):
         if isinstance(value, bool) or not isinstance(value, int | float):
             return None
         return float(value)

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `Field.CURRENT_HUMIDITY`: relative humidity in %, read over HomeKit from
+  accessories that advertise it, in the Thermostat or a Humidity Sensor service.
+  Read-only and not an essential field. An owner reads it on six `BB-V1-1` and
+  one In-Floor; the Baseboard Lite does not advertise it.
+
 ## 0.6.0 (2026-12-15)
 
 - `OWNER_REPORTED_MODELS` (`BB-V2-0` and `INF-V1-0`): models we have not

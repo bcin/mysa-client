@@ -23,6 +23,9 @@ class Field(StrEnum):
     # Read-only lux from the optional Light Sensor service, present only when
     # the accessory advertises it (reported on the in-floor INF-V1-0).
     AMBIENT_LIGHT = "ambient_light"
+    # Read-only relative humidity in %, present only when the accessory
+    # advertises it (owners reported it on the Baseboard V1 and In-Floor).
+    CURRENT_HUMIDITY = "current_humidity"
 
 
 class LocalMode(StrEnum):
